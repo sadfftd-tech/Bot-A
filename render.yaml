@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: hosting-bot
+    runtime: python
+    plan: free            # لحفظ البيانات: غيّرها إلى starter وأزل # من الأسطر بالأسفل
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false       # Render يطلب منك كتابته، لا تضعه هنا
+      - key: ADMIN_ID
+        value: "7813142772"
+      - key: ADMIN_CONTACT
+        sync: false
+      # - key: DATA_DIR
+      #   value: /var/data
+    # disk:
+    #   name: data
+    #   mountPath: /var/data
+    #   sizeGB: 1
